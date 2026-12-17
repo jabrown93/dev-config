@@ -59,7 +59,7 @@
     "build": "echo \"no build step -- plain JS/JSON config package\"",
     "test": "node scripts/verify-exports.mjs && node --test test/*.test.mjs",
     "semantic-release": "semantic-release --no-ci",
-    "release": "npm-run-all build semantic-release",
+    "release": "npm run build && npm run semantic-release",
     "prepare": "husky"
   },
   "dependencies": {
@@ -82,7 +82,6 @@
     "eslint": "10.17.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
     "semantic-release": "26.0.2"
   }
