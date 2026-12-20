@@ -84,6 +84,18 @@ one lint-staged config source should exist per repo.
 
 ### semantic-release
 
+Run releases on Node.js 26.13 or newer. Install the CLI directly in each consumer.
+The release plugins now depend on `@semantic-release/core`, which does not provide the CLI.
+
+```sh
+npm install --save-dev --save-exact semantic-release@26
+```
+
+For `jabrown93/ci/.github/workflows/npm-release.yml`, set `with.node-version` to `'26'`
+on the release job. Keep the build matrix aligned with the Node versions your project supports.
+The plugins install with this package, so strict engine checks on older Node versions can
+reject installation even when the release job runs separately.
+
 ```json
 // .releaserc.json
 { "extends": "@jabrown93/dev-config/release" }
